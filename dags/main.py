@@ -9,6 +9,8 @@ from api.video_stats import (
     save_to_json,
 )
 
+from datawarehouse.dwh import staging_table, core_table
+
 # Define the local timezone
 local_tz = pendulum.timezone("Asia/Jerusalem")
 
@@ -43,3 +45,18 @@ with DAG(
 
     # Define dependencies
     playlist_id >>  videos_ids >> extract_data >> save_json
+
+
+with DAG(
+    dag_id="updata_db",
+    default_args=default_args,
+    description="DAG to process JSON and Insert/Updata/Delete into staging and core schema",
+    schedule="0 15 * * *",
+    catchup=False,
+) as dag_update_db:
+    # Define task
+    update_staging =  staging_table(),
+    update_core = core_table()
+    
+    # Define dependencies
+    update_staging >> update_core
