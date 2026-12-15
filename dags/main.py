@@ -54,7 +54,7 @@ with DAG(
 
 # DAG 2: update_db
 with DAG(
-    dag_id="updata_db",
+    dag_id="update_db",
     default_args=default_args,
     description="DAG to process JSON and Insert/Updata/Delete into staging and core schema",
     schedule="0 15 * * *",
